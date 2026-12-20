@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ClinicQueue | Reception desk</title><link rel="stylesheet" href="styles.css"><script src="queue.js" defer></script><script src="app.js" defer></script></head>
+<body>
+<header class="top"><div class="brand"><span class="icon" aria-hidden="true">CQ</span><div><strong>ClinicQueue</strong><small>RECEPTION WORKSPACE</small></div></div><div class="badge">LOCAL · NO PATIENT DATA</div></header>
+<main>
+<section class="hero"><div><p class="eyebrow">DAILY OPERATIONS</p><h1>Reception desk</h1><p>Manage anonymous appointment and walk-in tokens, one service at a time.</p></div><div class="datebox"><label for="workday">Work date</label><input type="date" id="workday"></div></section>
+<div id="storage-error" role="alert" class="alert" hidden></div>
+<section class="stats" aria-label="Day summary" id="stats"></section>
+<div class="columns">
+<section class="panel"><h2>Issue a token</h2><p class="muted">No names or phone numbers are collected.</p>
+<form id="issue"><label for="service">Service</label><select id="service"></select><fieldset><legend>Visit type</legend><label class="choice"><input type="radio" name="kind" value="walkin" checked> Walk-in</label><label class="choice"><input type="radio" name="kind" value="appointment"> Appointment</label></fieldset><div id="slot-box" hidden><label for="slot">Appointment time</label><select id="slot"></select></div><button type="submit" class="primary">Issue token</button></form>
+<p class="note">Clinical emergencies should follow the clinic's emergency protocol, not ordinary token order.</p></section>
+<section class="panel"><h2>Call next visitor</h2><p class="muted">Choose a service. The earliest checked-in waiting token is called next.</p><label for="callservice">Service</label><select id="callservice"></select><button id="call" class="primary">Call next</button><div class="current" id="current"></div></section>
+</div>
+<section class="panel table-panel"><div class="panel-head"><div><h2>Today's token board</h2><p class="muted">Booked appointments and walk-ins for the selected date.</p></div><button id="export" class="secondary">Export CSV</button></div>
+<div class="filters"><label for="filter-service">Filter by service</label><select id="filter-service"></select><label for="filter-status">Status</label><select id="filter-status"><option value="">All statuses</option></select></div>
+<div role="status" id="message" class="feedback" aria-live="polite"></div><div class="table-scroll"><table><thead><tr><th>Token</th><th>Service</th><th>Time</th><th>Status</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<footer>ClinicQueue v0.1.0 · Independent, single-desk prototype. Local browser storage only.</footer>
+</main></body></html>
